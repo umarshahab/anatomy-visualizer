@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/*
+ * Design Tokens — Modern Clinical Workspace (MedEx-inspired)
+ * WCAG 2.2 AA contrast verified:
+ *   #0F172A on #FFFFFF = 17.85:1   #52637A on #FFFFFF = 6.13:1
+ *   #FFFFFF on #1668E3 = 5.09:1    #1668E3 on #EAF2FF = 4.52:1
+ *   #1254BA on #EAF2FF = 5.79:1    #047857 on #ECFDF5 = 5.21:1
+ */
+@theme {
+  --color-canvas: #E6EEF7;
+  --color-canvas-soft: #F1F6FC;
+  --color-surface: #FFFFFF;
+  --color-tile: #F4F7FB;
+  --color-ink: #0F172A;
+  --color-muted: #52637A;
+  --color-primary: #1668E3;
+  --color-primary-deep: #1254BA;
+  --color-primary-wash: #EAF2FF;
+  --color-line: #DCE5F0;
+  --color-line-strong: #94A3B8;
+  --color-ok: #047857;
+  --color-ok-deep: #065F46;
+  --color-ok-wash: #ECFDF5;
+  --color-bad: #B91C1C;
+  --color-bad-wash: #FEF2F2;
+  --color-warn: #92400E;
+  --color-warn-wash: #FFFBEB;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-sans);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  select,
+  input,
+  button {
+    font: inherit;
+  }
+
+  button:not(:disabled),
+  [role="button"],
+  select {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply w-full px-3 sm:px-5 lg:px-6;
+  }
+
+  .latin {
+    @apply font-mono italic;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-[0_4px_16px_-6px_rgba(15,40,80,0.08)];
+  }
+
+  .card-lg {
+    @apply rounded-3xl border border-line bg-surface shadow-[0_8px_24px_-10px_rgba(15,40,80,0.1)];
+  }
+
+  /* Lewati layout/paint seksi di bawah lipatan layar saat belum terlihat */
+  .cv-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 360px;
+  }
+
+  .mini-tile {
+    @apply rounded-xl border border-line/70 bg-tile p-3;
+  }
+
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-transparent px-4 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white shadow-xs hover:bg-primary-deep;
+  }
+
+  .btn-soft {
+    @apply bg-primary-wash text-primary hover:bg-[#DCEAFE] hover:text-primary-deep;
+  }
+
+  .btn-outline {
+    @apply border-line bg-surface text-ink hover:border-primary/40 hover:bg-tile hover:text-primary;
+  }
+
+  .btn-sm {
+    @apply min-h-8 rounded-lg px-3 text-xs;
+  }
+
+  .field {
+    @apply min-h-10 w-full rounded-xl border border-line-strong/60 bg-tile px-3.5 text-sm text-ink placeholder:text-muted transition-colors focus:border-primary focus:bg-surface focus:outline-none;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1 rounded-full bg-primary-wash px-2.5 py-0.5 text-[11px] font-semibold text-primary;
+  }
+
+  .tag-ok {
+    @apply inline-flex items-center gap-1 rounded-full bg-ok-wash px-2.5 py-0.5 text-[11px] font-semibold text-ok;
+  }
+
+  .tag-neutral {
+    @apply inline-flex items-center gap-1 rounded-full bg-tile px-2.5 py-0.5 text-[11px] font-semibold text-muted;
+  }
+
+  .stage-medical {
+    background: radial-gradient(
+      circle at 50% 42%,
+      #F1F6FC 0%,
+      #E3ECF6 55%,
+      #D3E0EE 100%
+    );
+  }
+}
+
+/* Custom subtle medical scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C4D2E3;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A8C0;
+}
