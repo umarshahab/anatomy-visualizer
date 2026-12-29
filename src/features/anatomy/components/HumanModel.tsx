@@ -7,6 +7,7 @@ import {
   GENDER_ORGAN_CAVITY_TRANSFORM,
 } from '../utils/modelLoader';
 import { OrganModel } from './OrganModel';
+import { SystemLayerModel } from './SystemLayerModel';
 
 export function HumanModel() {
   const selectedGender = useAnatomyStore((s) => s.selectedGender);
@@ -54,7 +55,7 @@ export function HumanModel() {
       {/* Human Body Base Silhouette */}
       <primitive object={bodyScene} />
 
-      {/* Calibrated Visceral Organ Cavity */}
+      {/* Calibrated Anatomical Layers (Organs, Skeleton, Muscles) */}
       <group
         name="VisceralOrgansContainer"
         position={cavityTransform.position}
@@ -64,6 +65,8 @@ export function HumanModel() {
         <OrganModel groupKey="lungs" />
         <OrganModel groupKey="heart" />
         <OrganModel groupKey="digestive" />
+        <SystemLayerModel layerId="skeletal" />
+        <SystemLayerModel layerId="muscular" />
       </group>
     </group>
   );

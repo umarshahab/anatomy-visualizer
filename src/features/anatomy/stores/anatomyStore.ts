@@ -23,6 +23,8 @@ export interface AnatomyStoreState {
   hoveredMeshName: string | null;
   visibleLayers: AnatomyLayerId[];
   skinOpacity: number;
+  skeletalOpacity: number;
+  muscularOpacity: number;
   hiddenOrgans: string[];
   activeAnimation: AnimationClipName;
   animationPlaying: boolean;
@@ -41,6 +43,8 @@ export interface AnatomyStoreState {
   setHoveredTarget: (organId: string | null, meshName?: string | null) => void;
   toggleLayer: (layerId: AnatomyLayerId) => void;
   setSkinOpacity: (opacity: number) => void;
+  setSkeletalOpacity: (opacity: number) => void;
+  setMuscularOpacity: (opacity: number) => void;
   toggleOrganVisibility: (organId: string) => void;
   hideNonSelectedOrgans: () => void;
   restoreAllOrgans: () => void;
@@ -63,8 +67,10 @@ export const useAnatomyStore = create<AnatomyStoreState>((set, get) => ({
   selectedSubMesh: null,
   hoveredOrgan: null,
   hoveredMeshName: null,
-  visibleLayers: ['skin', 'internal_organs'],
+  visibleLayers: ['skin', 'skeletal', 'internal_organs'],
   skinOpacity: 0.24,
+  skeletalOpacity: 0.92,
+  muscularOpacity: 0.95,
   hiddenOrgans: [],
   activeAnimation: 'Heartbeat',
   animationPlaying: true,
@@ -94,6 +100,17 @@ export const useAnatomyStore = create<AnatomyStoreState>((set, get) => ({
     set((state) => {
       if (system === 'all') {
         return { selectedSystem: 'all' };
+      }
+      if (system === 'skeletal' || system === 'muscular') {
+        const nextLayers: AnatomyLayerId[] = state.visibleLayers.includes(system)
+          ? state.visibleLayers
+          : [...state.visibleLayers, system];
+        return {
+          selectedSystem: system,
+          visibleLayers: nextLayers,
+          skeletalOpacity: system === 'skeletal' ? Math.max(state.skeletalOpacity, 0.95) : state.skeletalOpacity,
+          muscularOpacity: system === 'muscular' ? Math.max(state.muscularOpacity, 0.95) : state.muscularOpacity,
+        };
       }
       const currentOrgan = getOrganById(state.selectedOrgan);
       const keepSelection = currentOrgan?.systems.includes(system) ?? false;
@@ -157,6 +174,16 @@ export const useAnatomyStore = create<AnatomyStoreState>((set, get) => ({
   setSkinOpacity: (opacity) =>
     set({
       skinOpacity: Math.min(0.85, Math.max(0.08, opacity)),
+    }),
+
+  setSkeletalOpacity: (opacity) =>
+    set({
+      skeletalOpacity: Math.min(1.0, Math.max(0.1, opacity)),
+    }),
+
+  setMuscularOpacity: (opacity) =>
+    set({
+      muscularOpacity: Math.min(1.0, Math.max(0.1, opacity)),
     }),
 
   toggleOrganVisibility: (organId) =>

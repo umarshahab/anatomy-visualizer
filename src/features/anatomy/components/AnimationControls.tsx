@@ -1,4 +1,5 @@
 import { useAnatomyStore } from '../stores/anatomyStore';
+import { AtlasSelect } from '../../../components/ui/AtlasSelect';
 import type { AnimationClipName, CameraPresetView } from '../types/anatomy.types';
 import {
   IconOrbit360,
@@ -44,28 +45,32 @@ export function AnimationControls({
     <div
       role="toolbar"
       aria-label="Kontrol animasi biologis dan kamera 3D"
-      className="card flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-4"
+      className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 border-t border-line bg-surface px-3 py-2"
     >
-      {/* Biological Animation Controls */}
-      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <div className="flex items-center gap-1.5 rounded-xl border border-line bg-tile px-2.5 py-1.5">
-          <IconPulseWave className="h-4 w-4 text-primary" />
-          <select
-            aria-label="Pilih klip animasi biologis"
-            value={activeAnimation}
-            onChange={(e) => setActiveAnimation(e.target.value as AnimationClipName)}
-            className="bg-transparent text-xs font-semibold text-ink focus:outline-none"
-          >
-            <option value="Heartbeat">Detak Jantung (Heartbeat)</option>
-            <option value="Breathing">Pernapasan (Breathing)</option>
-          </select>
-        </div>
+      {/* Biological simulation group */}
+      <div className="flex flex-wrap items-center gap-1">
+        <AtlasSelect
+          ariaLabel="Pilih klip animasi biologis"
+          value={activeAnimation}
+          onChange={(val) => setActiveAnimation(val as AnimationClipName)}
+          size="sm"
+          surface="tile"
+          menuPlacement="top"
+          className="w-[144px]"
+          leadingIcon={<IconPulseWave className="h-3.5 w-3.5 text-ok" />}
+          options={[
+            { value: 'Heartbeat', label: 'Detak jantung' },
+            { value: 'Breathing', label: 'Pernapasan' },
+          ]}
+        />
 
         <button
           type="button"
           onClick={toggleAnimationPlaying}
           aria-label={animationPlaying ? 'Jeda animasi' : 'Putar animasi'}
-          className="btn btn-primary btn-sm min-h-9 rounded-xl"
+          className={`inline-flex h-8 items-center gap-1 px-2.5 text-xs font-medium text-white transition-colors ${
+            animationPlaying ? 'bg-ok hover:bg-ok-deep' : 'bg-ink hover:bg-primary'
+          }`}
         >
           {animationPlaying ? (
             <>
@@ -85,27 +90,28 @@ export function AnimationControls({
           onClick={resetAnimation}
           aria-label="Reset animasi ke posisi awal"
           title="Reset animasi"
-          className="btn btn-outline btn-sm min-h-9 rounded-xl"
+          className="inline-flex h-8 w-8 items-center justify-center border border-line text-ink transition-colors hover:border-ink"
         >
-          <IconResetCycle className="h-3.5 w-3.5 text-primary" />
-          <span className="hidden md:inline">Reset</span>
+          <IconResetCycle className="h-3.5 w-3.5" />
         </button>
 
         <div
           role="group"
           aria-label="Kecepatan animasi"
-          className="hidden items-center rounded-xl border border-line bg-tile p-0.5 lg:flex"
+          className="hidden items-center border border-line xl:flex"
         >
-          {SPEED_OPTIONS.map((spd) => (
+          {SPEED_OPTIONS.map((spd, idx) => (
             <button
               key={spd}
               type="button"
               onClick={() => setAnimationSpeed(spd)}
               aria-pressed={animationSpeed === spd}
-              className={`rounded-lg px-2 py-1 font-mono text-[11px] font-semibold transition-all ${
+              className={`h-8 px-1.5 text-[11px] font-medium tabular-nums transition-colors ${
+                idx > 0 ? 'border-l border-line' : ''
+              } ${
                 animationSpeed === spd
-                  ? 'bg-surface text-primary shadow-2xs'
-                  : 'text-muted hover:text-ink'
+                  ? 'bg-ink text-white'
+                  : 'bg-surface text-muted hover:bg-tile hover:text-ink'
               }`}
             >
               {spd}×
@@ -114,38 +120,42 @@ export function AnimationControls({
         </div>
       </div>
 
-      {/* Camera & Viewport Controls */}
-      <div className="flex flex-wrap items-center gap-1.5">
+      {/* Camera & optics group */}
+      <div className="flex flex-wrap items-center gap-1">
         {onToggleAutoRotate && (
           <button
             type="button"
             onClick={onToggleAutoRotate}
             aria-pressed={autoRotate}
-            title="Putar model 3D 360° perlahan"
-            className={`btn btn-sm min-h-9 rounded-xl ${
-              autoRotate ? 'btn-soft border-primary/25' : 'btn-outline'
+            aria-label="Putar otomatis 360 derajat"
+            title="Putar otomatis 360°"
+            className={`inline-flex h-8 w-8 items-center justify-center border transition-colors ${
+              autoRotate
+                ? 'border-ok bg-ok-wash text-ok'
+                : 'border-line bg-surface text-ink hover:border-ink'
             }`}
           >
-            <IconOrbit360 className="h-4 w-4" />
-            <span className="hidden xl:inline">Putar 360°</span>
+            <IconOrbit360 className="h-3.5 w-3.5" />
           </button>
         )}
 
         <div
           role="group"
           aria-label="Sudut pandang kamera"
-          className="flex items-center rounded-xl border border-line bg-tile p-0.5"
+          className="flex items-center border border-line"
         >
-          {CAMERA_BUTTONS.map((btn) => (
+          {CAMERA_BUTTONS.map((btn, idx) => (
             <button
               key={btn.id}
               type="button"
               onClick={() => setCameraPreset(btn.id)}
               aria-pressed={cameraView === btn.id}
-              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+              className={`h-8 px-2 text-xs font-medium transition-colors ${
+                idx > 0 ? 'border-l border-line' : ''
+              } ${
                 cameraView === btn.id
-                  ? 'bg-primary text-white shadow-2xs'
-                  : 'text-muted hover:text-ink'
+                  ? 'bg-ink text-white'
+                  : 'bg-surface text-muted hover:bg-tile hover:text-ink'
               }`}
             >
               {btn.label}
@@ -153,35 +163,36 @@ export function AnimationControls({
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={() => triggerZoom('in')}
-          aria-label="Perbesar tampilan (Zoom In)"
-          title="Zoom In"
-          className="btn btn-outline h-9 min-h-9 w-9 rounded-xl px-0"
-        >
-          <IconZoomPlus className="h-4 w-4" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => triggerZoom('out')}
-          aria-label="Perkecil tampilan (Zoom Out)"
-          title="Zoom Out"
-          className="btn btn-outline h-9 min-h-9 w-9 rounded-xl px-0"
-        >
-          <IconZoomMinus className="h-4 w-4" />
-        </button>
+        <div className="flex items-center border border-line">
+          <button
+            type="button"
+            onClick={() => triggerZoom('in')}
+            aria-label="Perbesar tampilan"
+            title="Perbesar"
+            className="inline-flex h-8 w-8 items-center justify-center bg-surface text-ink transition-colors hover:bg-tile"
+          >
+            <IconZoomPlus className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => triggerZoom('out')}
+            aria-label="Perkecil tampilan"
+            title="Perkecil"
+            className="inline-flex h-8 w-8 items-center justify-center border-l border-line bg-surface text-ink transition-colors hover:bg-tile"
+          >
+            <IconZoomMinus className="h-3.5 w-3.5" />
+          </button>
+        </div>
 
         <button
           type="button"
           onClick={resetCamera}
           aria-label="Reset posisi kamera"
-          title="Reset Kamera"
-          className="btn btn-outline btn-sm min-h-9 rounded-xl"
+          title="Reset kamera"
+          className="inline-flex h-8 items-center gap-1 border border-line px-2 text-xs font-medium text-ink transition-colors hover:border-ink"
         >
-          <IconResetCycle className="h-3.5 w-3.5 text-primary" />
-          <span className="hidden sm:inline">Reset Kamera</span>
+          <IconResetCycle className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Utuh</span>
         </button>
       </div>
     </div>

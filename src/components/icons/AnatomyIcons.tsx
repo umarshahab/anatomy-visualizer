@@ -373,21 +373,19 @@ export function IconOrbit360(props: IconProps) {
   );
 }
 
-/** Tombol perbesar/perkecil kaca pembesar */
+/** Kontrol zoom optik presisi (+ / −) yang langsung terbaca pada ukuran kecil */
 export function IconZoomPlus(props: IconProps) {
   return (
-    <svg {...base} {...props}>
-      <circle cx="11" cy="11" r="6.5" />
-      <path d="M16 16l4.2 4.2M11 8.5v5M8.5 11h5" />
+    <svg {...base} strokeWidth={1.9} {...props}>
+      <path d="M12 5.5v13M5.5 12h13" />
     </svg>
   );
 }
 
 export function IconZoomMinus(props: IconProps) {
   return (
-    <svg {...base} {...props}>
-      <circle cx="11" cy="11" r="6.5" />
-      <path d="M16 16l4.2 4.2M8.5 11h5" />
+    <svg {...base} strokeWidth={1.9} {...props}>
+      <path d="M5.5 12h13" />
     </svg>
   );
 }

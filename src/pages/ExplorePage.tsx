@@ -1,12 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { OrganSelector } from '../features/anatomy/components/OrganSelector';
-
-const AnatomyCanvas = lazy(() =>
-  import('../features/anatomy/components/AnatomyCanvas').then((m) => ({
-    default: m.AnatomyCanvas,
-  }))
-);
 import { OrganInfoPanel } from '../features/anatomy/components/OrganInfoPanel';
 import { AnimationControls } from '../features/anatomy/components/AnimationControls';
 import { useAnatomyStore } from '../features/anatomy/stores/anatomyStore';
@@ -15,6 +9,12 @@ import { BODY_SYSTEMS_DATA } from '../data/systems.data';
 import { useDialogA11y } from '../hooks/useDialogA11y';
 import { IconCross, IconInfoNote, IconPanelToggle } from '../components/icons/AnatomyIcons';
 import type { BodySystemId, Gender } from '../features/anatomy/types/anatomy.types';
+
+const AnatomyCanvas = lazy(() =>
+  import('../features/anatomy/components/AnatomyCanvas').then((m) => ({
+    default: m.AnatomyCanvas,
+  }))
+);
 
 export function ExplorePage() {
   const [searchParams] = useSearchParams();
@@ -65,31 +65,31 @@ export function ExplorePage() {
   }, [searchParams, selectOrgan, setSelectedGender, setSelectedSystem]);
 
   return (
-    <div className="relative flex h-[calc(100dvh-4rem)] w-full flex-col overflow-hidden p-2 sm:p-3">
-      {/* Desktop 3-Column Floating Clinical Workstation */}
-      <div className="relative flex min-h-0 flex-1 gap-2.5 sm:gap-3">
-        {/* LEFT SIDEBAR (Desktop) */}
+    <div className="relative flex h-[calc(100dvh-3.5rem)] w-full flex-col overflow-hidden bg-surface">
+      {/* Flush 3-column precision workstation locked by 1px architectural hairlines */}
+      <div className="relative flex min-h-0 flex-1">
+        {/* LEFT INSPECTOR RAIL (Desktop) */}
         <aside
           aria-label="Kontrol tubuh, lapisan, dan daftar organ"
-          className="card hidden w-76 shrink-0 overflow-hidden lg:block xl:w-80"
+          className="hidden w-64 shrink-0 overflow-hidden border-r border-line bg-surface lg:block xl:w-[272px]"
         >
           <OrganSelector />
         </aside>
 
-        {/* CENTER 3D VIEWPORT + BOTTOM FLOATING TOOLBAR */}
-        <div className="relative flex min-w-0 flex-1 flex-col gap-2.5">
-          <div className="relative min-h-0 flex-1 overflow-hidden rounded-2xl border border-white/85 shadow-[0_14px_34px_-16px_rgba(15,40,80,0.14)]">
+        {/* CENTER 3D SPECIMEN STAGE + DOCKED INSTRUMENT BAR */}
+        <div className="relative flex min-w-0 flex-1 flex-col">
+          <div className="relative min-h-0 flex-1 overflow-hidden">
             <Suspense
               fallback={
-                <div className="stage-medical flex h-full w-full items-center justify-center text-xs font-semibold text-primary">
-                  Memuat Viewport Anatomi 3D…
+                <div className="stage-medical flex h-full w-full items-center justify-center text-xs font-medium text-muted">
+                  Memuat viewport anatomi 3D…
                 </div>
               }
             >
               <AnatomyCanvas autoRotate={autoRotate} />
             </Suspense>
 
-            {/* Mobile Floating Drawer Triggers */}
+            {/* Mobile drawer triggers */}
             <div className="pointer-events-none absolute right-3 bottom-3 left-3 z-20 flex items-center justify-between gap-2 lg:hidden">
               <button
                 ref={leftTriggerRef}
@@ -99,10 +99,10 @@ export function ExplorePage() {
                   setMobileLeftOpen(true);
                 }}
                 aria-haspopup="dialog"
-                className="pointer-events-auto inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-line bg-white/95 px-3.5 py-2 text-xs font-bold text-ink shadow-md"
+                className="pointer-events-auto inline-flex min-h-10 items-center gap-1.5 border border-line-strong bg-surface/96 px-3.5 py-2 text-xs font-medium text-ink"
               >
                 <IconPanelToggle className="h-4 w-4 text-primary" />
-                Tubuh &amp; Organ
+                Lapisan &amp; organ
               </button>
 
               <button
@@ -113,10 +113,10 @@ export function ExplorePage() {
                   setMobileRightOpen(true);
                 }}
                 aria-haspopup="dialog"
-                className="pointer-events-auto inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-white shadow-md"
+                className="pointer-events-auto inline-flex min-h-10 items-center gap-1.5 bg-ink px-3.5 py-2 text-xs font-medium text-white"
               >
                 <IconInfoNote className="h-4 w-4" />
-                {selectedOrgan ? `Info: ${selectedOrgan.name}` : 'Detail Organ'}
+                {selectedOrgan ? selectedOrgan.name : 'Detail organ'}
               </button>
             </div>
           </div>
@@ -127,10 +127,10 @@ export function ExplorePage() {
           />
         </div>
 
-        {/* RIGHT SIDEBAR (Desktop) */}
+        {/* RIGHT ANATOMICAL DOSSIER RAIL (Desktop) */}
         <aside
           aria-label="Panel informasi organ terpilih"
-          className="card hidden w-88 shrink-0 overflow-hidden lg:block xl:w-96"
+          className="hidden w-80 shrink-0 overflow-hidden border-l border-line bg-surface lg:block xl:w-[340px]"
         >
           <OrganInfoPanel />
         </aside>
@@ -140,7 +140,7 @@ export function ExplorePage() {
       {mobileLeftOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/45"
+            className="fixed inset-0 bg-ink/45"
             aria-hidden="true"
             onClick={closeLeft}
           />
@@ -149,17 +149,17 @@ export function ExplorePage() {
             role="dialog"
             aria-modal="true"
             aria-label="Kontrol tubuh dan daftar organ"
-            className="relative z-10 flex h-full w-84 max-w-[88vw] flex-col bg-surface shadow-xl"
+            className="relative z-10 flex h-full w-80 max-w-[88vw] flex-col border-r border-line bg-surface"
           >
-            <div className="flex items-center justify-between border-b border-line px-4 py-3">
-              <span className="text-sm font-bold text-ink">Kontrol Tubuh &amp; Organ</span>
+            <div className="flex h-12 items-center justify-between border-b border-line px-4">
+              <span className="text-xs font-semibold text-ink">Lapisan &amp; organ</span>
               <button
                 type="button"
                 onClick={closeLeft}
                 aria-label="Tutup panel kontrol"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-muted hover:bg-tile hover:text-ink"
+                className="inline-flex h-8 w-8 items-center justify-center text-muted hover:bg-tile hover:text-ink"
               >
-                <IconCross className="h-5 w-5" />
+                <IconCross className="h-4 w-4" />
               </button>
             </div>
             <div className="min-h-0 flex-1">
@@ -169,11 +169,11 @@ export function ExplorePage() {
         </div>
       )}
 
-      {/* MOBILE BOTTOM SHEET FOR ORGAN INFO */}
+      {/* MOBILE BOTTOM SHEET FOR ORGAN DOSSIER */}
       {mobileRightOpen && (
         <div className="fixed inset-0 z-50 flex flex-col justify-end lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/45"
+            className="fixed inset-0 bg-ink/45"
             aria-hidden="true"
             onClick={closeRight}
           />
@@ -182,17 +182,17 @@ export function ExplorePage() {
             role="dialog"
             aria-modal="true"
             aria-label="Informasi anatomi organ"
-            className="relative z-10 flex max-h-[82vh] w-full flex-col rounded-t-3xl bg-surface shadow-2xl"
+            className="relative z-10 flex max-h-[82vh] w-full flex-col border-t border-line bg-surface"
           >
-            <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
-              <span className="text-sm font-bold text-ink">Informasi Anatomi Organ</span>
+            <div className="flex h-12 items-center justify-between border-b border-line px-4">
+              <span className="text-xs font-semibold text-ink">Catatan anatomi</span>
               <button
                 type="button"
                 onClick={closeRight}
                 aria-label="Tutup panel informasi organ"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-muted hover:bg-tile hover:text-ink"
+                className="inline-flex h-8 w-8 items-center justify-center text-muted hover:bg-tile hover:text-ink"
               >
-                <IconCross className="h-5 w-5" />
+                <IconCross className="h-4 w-4" />
               </button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto">

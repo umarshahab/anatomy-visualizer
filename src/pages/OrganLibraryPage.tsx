@@ -3,12 +3,11 @@ import { Link } from 'react-router-dom';
 import { ORGANS_DATA } from '../data/organs.data';
 import { BODY_SYSTEMS_DATA, getSystemById } from '../data/systems.data';
 import { PageHeader } from '../components/layout/PageHeader';
+import { AtlasSelect } from '../components/ui/AtlasSelect';
 import {
   IconArrowRight,
   IconFilterLines,
-  IconPulseWave,
   IconSearchLens,
-  IconSpecimen3D,
   OrganGlyph,
 } from '../components/icons/AnatomyIcons';
 import type { BodySystemId } from '../features/anatomy/types/anatomy.types';
@@ -43,17 +42,17 @@ export function OrganLibraryPage() {
     searchQuery !== '' || selectedSystem !== 'all' || availabilityFilter !== 'all';
 
   return (
-    <div className="wrap py-6 lg:py-8">
+    <div className="wrap py-10 lg:py-14">
       <PageHeader
-        eyebrow="Pustaka Anatomi Manusia"
-        title="Organ Library"
-        lead="Telusuri direktori organ tubuh manusia lengkap dengan nama ilmiah Latin, fungsi fisiologis, struktur anatomi, dan akses langsung ke visualisasi 3D interaktif."
+        eyebrow="Direktori anatomi"
+        title="Pustaka organ manusia"
+        lead="Telusuri entri organ tubuh manusia lengkap dengan nomenklatur Latin, fungsi fisiologis, struktur utama, serta tautan langsung menuju inspeksi 3D."
       >
         <form
           role="search"
           aria-label="Cari dan saring organ"
           onSubmit={(e) => e.preventDefault()}
-          className="mt-6 grid gap-3 md:grid-cols-12"
+          className="mt-7 grid gap-3 md:grid-cols-12"
         >
           <div className="relative md:col-span-6">
             <label htmlFor="cari-organ" className="sr-only">
@@ -65,44 +64,42 @@ export function OrganLibraryPage() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari nama organ (Indonesia, Latin, atau Inggris)..."
-              className="field pl-10 text-xs font-medium"
+              placeholder="Cari nama organ (Indonesia, Latin, atau Inggris)"
+              className="field pl-10 text-[13px]"
             />
           </div>
 
-          <div className="relative md:col-span-4">
+          <div className="md:col-span-4">
             <label htmlFor="filter-sistem" className="sr-only">
               Filter sistem organ
             </label>
-            <IconFilterLines className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
-            <select
+            <AtlasSelect
               id="filter-sistem"
+              ariaLabel="Filter sistem organ"
               value={selectedSystem}
-              onChange={(e) => setSelectedSystem(e.target.value as BodySystemId | 'all')}
-              className="field pl-10 text-xs font-semibold"
-            >
-              <option value="all">Semua Sistem Organ</option>
-              {BODY_SYSTEMS_DATA.map((sys) => (
-                <option key={sys.id} value={sys.id}>
-                  {sys.name}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => setSelectedSystem(val as BodySystemId | 'all')}
+              leadingIcon={<IconFilterLines className="h-4 w-4 text-muted" />}
+              options={[
+                { value: 'all', label: 'Semua sistem organ' },
+                ...BODY_SYSTEMS_DATA.map((sys) => ({ value: sys.id, label: sys.name })),
+              ]}
+            />
           </div>
 
           <div className="md:col-span-2">
             <label htmlFor="filter-3d" className="sr-only">
               Filter ketersediaan model 3D
             </label>
-            <select
+            <AtlasSelect
               id="filter-3d"
+              ariaLabel="Filter ketersediaan model 3D"
               value={availabilityFilter}
-              onChange={(e) => setAvailabilityFilter(e.target.value as 'all' | '3d_ready')}
-              className="field text-xs font-semibold"
-            >
-              <option value="all">Semua Entri</option>
-              <option value="3d_ready">Tersedia 3D</option>
-            </select>
+              onChange={(val) => setAvailabilityFilter(val as 'all' | '3d_ready')}
+              options={[
+                { value: 'all', label: 'Semua entri' },
+                { value: '3d_ready', label: 'Tersedia 3D' },
+              ]}
+            />
           </div>
         </form>
       </PageHeader>
@@ -111,8 +108,8 @@ export function OrganLibraryPage() {
         className="mt-5 flex items-center justify-between text-xs text-muted"
         aria-live="polite"
       >
-        <p>
-          Menampilkan <strong className="text-ink">{filteredOrgans.length}</strong> dari{' '}
+        <p className="tabular-nums">
+          Menampilkan <strong className="font-semibold text-ink">{filteredOrgans.length}</strong> dari{' '}
           {ORGANS_DATA.length} organ terdaftar
         </p>
         {hasActiveFilter && (
@@ -123,91 +120,86 @@ export function OrganLibraryPage() {
               setSelectedSystem('all');
               setAvailabilityFilter('all');
             }}
-            className="font-semibold text-primary hover:underline"
+            className="font-medium text-primary hover:underline"
           >
-            Reset Filter
+            Hapus filter
           </button>
         )}
       </div>
 
       {filteredOrgans.length === 0 ? (
-        <div className="card mt-5 p-10 text-center">
-          <p className="text-sm font-bold text-ink">
-            Tidak ditemukan organ yang sesuai dengan pencarian Anda.
+        <div className="mt-6 border border-line bg-surface p-12 text-center">
+          <p className="font-serif text-lg font-medium text-ink">
+            Tidak ada organ yang cocok dengan pencarian Anda.
           </p>
-          <p className="mt-1 text-xs text-muted">
-            Coba gunakan kata kunci lain atau ubah filter sistem organ.
+          <p className="mt-1.5 text-xs text-muted">
+            Gunakan kata kunci lain atau kembalikan filter sistem organ ke semula.
           </p>
         </div>
       ) : (
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className="mt-5 grid border-t border-l border-line bg-surface sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredOrgans.map((organ) => {
             const has3D = organ.models.male || organ.models.female;
 
             return (
-              <li key={organ.id}>
-                <article className="card flex h-full flex-col justify-between p-5 transition-colors hover:border-primary/40">
+              <li key={organ.id} className="border-r border-b border-line">
+                <article className="flex h-full flex-col justify-between p-6 transition-colors hover:bg-tile/70">
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-wash text-primary">
-                        <OrganGlyph id={organ.id} className="h-5 w-5" />
-                      </div>
-
+                      <OrganGlyph id={organ.id} className="h-6 w-6 text-primary" />
                       {has3D ? (
-                        <span className="tag">
-                          <IconSpecimen3D className="h-3 w-3" />
-                          Model 3D Interaktif
-                        </span>
+                        <span className="text-[11px] font-medium text-ok">Model 3D aktif</span>
                       ) : (
-                        <span className="tag-neutral">Referensi Pustaka</span>
+                        <span className="text-[11px] text-muted">Referensi teks</span>
                       )}
                     </div>
 
-                    <h2 className="mt-4 text-lg font-extrabold text-ink">{organ.name}</h2>
-                    <p className="latin text-xs text-primary">
+                    <h2 className="mt-4 font-serif text-[22px] leading-tight font-medium text-ink">
+                      {organ.name}
+                    </h2>
+                    <p className="latin mt-0.5 text-[13px] text-primary">
                       {organ.scientificName}{' '}
-                      <span className="font-sans not-italic text-muted">
-                        • {organ.englishName}
+                      <span className="font-sans text-xs not-italic text-muted">
+                        ({organ.englishName})
                       </span>
                     </p>
 
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    <div className="mt-3 flex flex-wrap gap-1.5">
                       {organ.systems.map((sysId) => {
                         const sys = getSystemById(sysId);
                         return (
-                          <span
-                            key={sysId}
-                            className="rounded-lg bg-tile px-2 py-0.5 text-[10px] font-semibold text-ink"
-                          >
+                          <span key={sysId} className="tag-neutral">
                             {sys?.name ?? sysId}
                           </span>
                         );
                       })}
                       {organ.animations.length > 0 && (
                         <span className="tag-ok">
-                          <IconPulseWave className="h-3 w-3" />
-                          Animasi {organ.animations[0]}
+                          Animasi {organ.animations[0] === 'Heartbeat' ? 'detak' : 'napas'}
                         </span>
                       )}
                     </div>
 
-                    <p className="mt-3 text-xs leading-relaxed text-muted">
+                    <p className="mt-3 text-[13px] leading-relaxed text-muted">
                       {organ.shortSummary}
                     </p>
                   </div>
 
-                  <div className="mt-5 flex items-center gap-2 border-t border-line pt-4">
-                    <Link to={`/organs/${organ.slug}`} className="btn btn-primary btn-sm flex-1">
-                      Detail Organ
+                  <div className="mt-6 flex items-center justify-between border-t border-line pt-4 text-xs">
+                    <Link
+                      to={`/organs/${organ.slug}`}
+                      className="inline-flex items-center gap-1.5 font-medium text-ink transition-colors hover:text-primary"
+                    >
+                      Baca detail
                       <IconArrowRight className="h-3.5 w-3.5" />
                     </Link>
                     {has3D && (
                       <Link
                         to={`/explore?organ=${organ.id}`}
-                        className="btn btn-soft btn-sm"
-                        aria-label={`Lihat ${organ.name} di 3D Explorer`}
+                        className="border border-line px-2.5 py-1 font-medium text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+                        aria-label={`Lihat ${organ.name} di Explorer 3D`}
                       >
-                        3D
+                        Buka 3D
                       </Link>
                     )}
                   </div>

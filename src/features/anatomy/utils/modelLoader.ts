@@ -1,10 +1,15 @@
 import * as THREE from 'three';
 import { useGLTF } from '@react-three/drei';
-import type { Gender, OrganModelGroupKey } from '../types/anatomy.types';
+import type { AnatomyLayerId, Gender, OrganModelGroupKey } from '../types/anatomy.types';
 
 export const BODY_MODEL_PATHS: Record<Gender, string> = {
   male: '/models/male/body-base.glb',
   female: '/models/female/body-base.glb',
+};
+
+export const SYSTEM_LAYER_MODEL_PATHS: Partial<Record<AnatomyLayerId, string>> = {
+  skeletal: '/models/skeletal/skeleton.glb',
+  muscular: '/models/muscular/muscles.glb',
 };
 
 export const ORGAN_GROUP_MODEL_PATHS: Record<OrganModelGroupKey, string> = {
@@ -49,6 +54,9 @@ export function isWebGLAvailable(): boolean {
 
 export function preloadInitialAnatomyModels(gender: Gender = 'male'): void {
   useGLTF.preload(BODY_MODEL_PATHS[gender]);
+  Object.values(SYSTEM_LAYER_MODEL_PATHS).forEach((path) => {
+    if (path) useGLTF.preload(path);
+  });
   Object.values(ORGAN_GROUP_MODEL_PATHS).forEach((path) => {
     useGLTF.preload(path);
   });

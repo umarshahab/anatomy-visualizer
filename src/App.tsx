@@ -24,8 +24,8 @@ const AboutPage = lazy(() =>
 
 function RouteFallback() {
   return (
-    <div className="wrap py-12">
-      <div className="card p-6 text-xs font-semibold text-muted">Memuat halaman…</div>
+    <div className="wrap py-16">
+      <p className="text-xs font-medium text-muted">Memuat halaman…</p>
     </div>
   );
 }

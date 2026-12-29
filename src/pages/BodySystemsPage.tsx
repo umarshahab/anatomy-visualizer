@@ -3,97 +3,89 @@ import { BODY_SYSTEMS_DATA } from '../data/systems.data';
 import { PageHeader } from '../components/layout/PageHeader';
 import {
   IconArrowRight,
-  IconCheck,
-  IconLayerSlice,
-  IconRelationLink,
   IconSpecimen3D,
   SystemGlyph,
 } from '../components/icons/AnatomyIcons';
 
 export function BodySystemsPage() {
   return (
-    <div className="wrap py-6 lg:py-8">
+    <div className="wrap py-10 lg:py-14">
       <PageHeader
-        eyebrow="12 Sistem Organ Utama Manusia"
-        title="Body Systems Architecture"
-        lead="Tubuh manusia tersusun atas 12 sistem organ yang saling bergantung menjaga homeostasis kehidupan. Beberapa organ seperti Pankreas (Pencernaan & Endokrin) serta Otak (Saraf & Sensorik) berperan lintas sistem."
+        eyebrow="Klasifikasi anatomi sistemik"
+        title="Dua belas sistem organ manusia"
+        lead="Tubuh manusia bekerja melalui dua belas sistem yang saling terkait menjaga homeostasis. Sejumlah organ seperti pankreas dan otak menjalankan peran lintas sistem secara bersamaan."
       />
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-8 grid border-t border-l border-line bg-surface lg:grid-cols-2 xl:grid-cols-3">
         {BODY_SYSTEMS_DATA.map((system) => (
           <article
             id={system.id}
             key={system.id}
-            className="card-lg flex scroll-mt-24 flex-col justify-between p-6 transition-colors hover:border-primary/40"
+            className="flex scroll-mt-20 flex-col justify-between border-r border-b border-line p-7 transition-colors hover:bg-tile/55"
           >
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-wash text-primary">
-                    <SystemGlyph id={system.id} className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-[11px] font-bold text-primary tabular-nums">
-                        {String(system.number).padStart(2, '0')}
-                      </span>
-                      <h2 className="text-base font-extrabold text-ink">{system.name}</h2>
-                    </div>
-                    <p className="latin text-[11px] text-primary">
-                      {system.scientificName} • {system.englishName}
-                    </p>
-                  </div>
-                </div>
-
+              <div className="flex items-start justify-between gap-3">
+                <span className="font-serif text-3xl leading-none font-normal text-primary tabular-nums">
+                  {String(system.number).padStart(2, '0')}
+                </span>
                 {system.has3DPoCModels ? (
-                  <span className="tag">
-                    <IconSpecimen3D className="h-3 w-3" />
-                    Model 3D Tersedia
-                  </span>
+                  <span className="text-[11px] font-medium text-ok">Model 3D aktif</span>
                 ) : (
-                  <span className="tag-neutral">Kurikulum Fase 6</span>
+                  <span className="text-[11px] text-muted">Kurikulum teks</span>
                 )}
               </div>
 
-              <p className="mt-4 text-xs leading-relaxed text-ink">{system.overview}</p>
+              <div className="mt-4 flex items-center gap-2.5">
+                <SystemGlyph id={system.id} className="h-5 w-5 shrink-0 text-ink" />
+                <h2 className="font-serif text-[22px] leading-tight font-medium text-ink">
+                  {system.name}
+                </h2>
+              </div>
+              <p className="latin mt-0.5 text-[13px] text-primary">
+                {system.scientificName}{' '}
+                <span className="font-sans text-xs not-italic text-muted">
+                  ({system.englishName})
+                </span>
+              </p>
 
-              <div className="mt-4">
-                <h3 className="text-xs font-bold tracking-wide text-ink uppercase">Fungsi Utama</h3>
+              <p className="mt-4 text-[13px] leading-relaxed text-ink-soft lg:min-h-[5.25rem]">
+                {system.overview}
+              </p>
+
+              <div className="mt-5 border-t border-line pt-4">
+                <h3 className="text-xs font-semibold text-ink">Fungsi utama</h3>
                 <ul className="mt-2 space-y-1.5">
                   {system.mainFunctions.map((fn, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2 text-xs leading-relaxed text-muted"
+                      className="flex items-start gap-2.5 text-xs leading-relaxed text-muted"
                     >
-                      <IconCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                      <span className="mt-1.5 h-1 w-1 shrink-0 bg-primary" />
                       <span>{fn}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-4">
-                <h3 className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-ink uppercase">
-                  <IconLayerSlice className="h-3.5 w-3.5 text-primary" />
-                  Organ Penyusun
-                </h3>
+              <div className="mt-5 border-t border-line pt-4">
+                <h3 className="text-xs font-semibold text-ink">Organ penyusun</h3>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {system.keyOrgans.map((org, idx) =>
                     org.organSlug ? (
                       <Link
                         key={idx}
                         to={`/organs/${org.organSlug}`}
-                        className="inline-flex items-center gap-1 rounded-lg border border-primary/25 bg-primary-wash/70 px-2.5 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary-wash"
+                        className="inline-flex items-center gap-1.5 border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-ink"
                       >
                         {org.name}
                         {org.has3DModel && (
-                          <span className="rounded bg-primary px-1 text-[9px] text-white">3D</span>
+                          <span className="h-1.5 w-1.5 rounded-full bg-ok" title="Tersedia 3D" />
                         )}
                       </Link>
                     ) : (
                       <span
                         key={idx}
-                        className="inline-flex items-center rounded-lg border border-line bg-tile px-2.5 py-1 text-xs font-medium text-muted"
+                        className="inline-flex items-center border border-line/70 bg-tile px-2.5 py-1 text-xs text-muted"
                       >
                         {org.name}
                       </span>
@@ -102,32 +94,29 @@ export function BodySystemsPage() {
                 </div>
               </div>
 
-              <div className="mini-tile mt-4 p-3.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold text-ink uppercase">
-                  <IconRelationLink className="h-3.5 w-3.5 text-primary" />
-                  Hubungan Antarorgan &amp; Sistem
-                </div>
+              <div className="mt-5 border-l-2 border-line-strong pl-3.5">
+                <p className="text-[11px] font-semibold text-ink">Keterkaitan lintas sistem</p>
                 <p className="mt-1 text-xs leading-relaxed text-muted">
                   {system.interSystemRelationships}
                 </p>
               </div>
             </div>
 
-            <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
+            <div className="mt-6 border-t border-line pt-4">
               {system.has3DPoCModels ? (
                 <Link
                   to={`/explore?system=${system.id}`}
-                  className="btn btn-primary btn-sm px-4 text-xs font-bold"
+                  className="btn btn-primary btn-sm px-4"
                 >
                   <IconSpecimen3D className="h-3.5 w-3.5" />
-                  Eksplorasi Sistem di 3D Explorer
+                  Eksplorasi di Explorer 3D
                 </Link>
               ) : (
                 <Link
                   to="/organs"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-ink transition-colors hover:text-primary"
                 >
-                  Lihat Referensi di Pustaka Organ
+                  Lihat entri di pustaka organ
                   <IconArrowRight className="h-3.5 w-3.5" />
                 </Link>
               )}

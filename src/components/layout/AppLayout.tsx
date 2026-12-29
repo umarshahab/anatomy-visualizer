@@ -10,7 +10,7 @@ export function AppLayout() {
     <div className="flex min-h-screen flex-col text-ink">
       <a
         href="#konten-utama"
-        className="sr-only z-50 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-50 rounded-[2px] bg-ink px-4 py-2 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Lewati ke konten utama
       </a>

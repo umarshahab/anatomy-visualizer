@@ -162,13 +162,13 @@ export const BODY_SYSTEMS_DATA: BodySystemData[] = [
       'Memproduksi sel darah di sumsum tulang merah (hematopoiesis) dan menyimpan cadangan kalsium-fosfat.',
     ],
     keyOrgans: [
-      { name: 'Tengkorak & Tulang Belakang', scientificName: 'Cranium et Columna vertebralis', has3DModel: false },
-      { name: 'Sangkar Rusuk & Sternum', scientificName: 'ura thoracis (Costae et Sternum)', has3DModel: false },
-      { name: 'Tulang Panggul & Ekstremitas', scientificName: 'Pelvis et Ossa membrorum', has3DModel: false },
+      { name: 'Tengkorak & Tulang Belakang', scientificName: 'Cranium et Columna vertebralis', has3DModel: true },
+      { name: 'Sangkar Rusuk & Sternum', scientificName: 'Cavea thoracis (Costae et Sternum)', has3DModel: true },
+      { name: 'Tulang Panggul & Ekstremitas', scientificName: 'Pelvis et Ossa membrorum', has3DModel: true },
     ],
     interSystemRelationships:
       'Bekerja bersama Sistem Otot sebagai sistem muskuloskeletal, serta menyediakan sumsum tulang penghasil sel darah bagi Sistem Kardiovaskular dan Imun.',
-    has3DPoCModels: false,
+    has3DPoCModels: true,
     accentColor: '#475569',
   },
   {
@@ -186,14 +186,14 @@ export const BODY_SYSTEMS_DATA: BodySystemData[] = [
       'Menghasilkan panas tubuh (termogenesis) melalui metabolisme kontraksi serat otot.',
     ],
     keyOrgans: [
-      { name: 'Otot Rangka Aksial & Apendikular', scientificName: 'Musculi skeleti', has3DModel: false },
+      { name: 'Otot Rangka Aksial & Apendikular', scientificName: 'Musculi skeleti', has3DModel: true },
       { name: 'Otot Diafragma', scientificName: 'Diaphragma', has3DModel: false },
-      { name: 'Tendon & Aponeurosis', scientificName: 'Tendines', has3DModel: false },
+      { name: 'Tendon & Aponeurosis', scientificName: 'Tendines', has3DModel: true },
     ],
     interSystemRelationships:
       'Dikendalikan oleh neuron motorik Sistem Saraf dan membutuhkan suplai oksigen tinggi dari Sistem Kardiovaskular serta Pernapasan.',
-    has3DPoCModels: false,
-    accentColor: '#64748B',
+    has3DPoCModels: true,
+    accentColor: '#991B1B',
   },
   {
     id: 'urinary',

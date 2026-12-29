@@ -36,7 +36,7 @@ export function OrganModel({ groupKey }: OrganModelProps) {
     scene.traverse((child) => {
       if (!(child as THREE.Mesh).isMesh) return;
       const mesh = child as THREE.Mesh;
-      mesh.renderOrder = 2;
+      mesh.renderOrder = 1;
 
       const resolved = resolveObject3DToOrgan(mesh);
       if (!resolved) {

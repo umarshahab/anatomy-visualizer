@@ -1,34 +1,39 @@
 @import "tailwindcss";
 
 /*
- * Design Tokens — Modern Clinical Workspace (MedEx-inspired)
- * WCAG 2.2 AA contrast verified:
- *   #0F172A on #FFFFFF = 17.85:1   #52637A on #FFFFFF = 6.13:1
- *   #FFFFFF on #1668E3 = 5.09:1    #1668E3 on #EAF2FF = 4.52:1
- *   #1254BA on #EAF2FF = 5.79:1    #047857 on #ECFDF5 = 5.21:1
+ * Design Tokens — Sovereign Scientific Gallery / Anatomical Atlas
+ * Palette:
+ *   #F2F3F0 Mineral Paper   (canvas)
+ *   #FFFFFF Optical White   (primary planes & instrument rails)
+ *   #14191D Carbon Slate    (primary ink & solid controls — 17.7:1 on #FFFFFF)
+ *   #525C62 Graphite        (secondary prose — 6.8:1 on #FFFFFF)
+ *   #8E1F24 Arterial Carmine(signature anatomical accent — 7.7:1 on #FFFFFF)
+ *   #1B5B61 Physiological Teal (live simulation / selection — 7.5:1 on #FFFFFF)
  */
 @theme {
-  --color-canvas: #E6EEF7;
-  --color-canvas-soft: #F1F6FC;
+  --color-canvas: #F2F3F0;
+  --color-canvas-soft: #E8EBE7;
   --color-surface: #FFFFFF;
-  --color-tile: #F4F7FB;
-  --color-ink: #0F172A;
-  --color-muted: #52637A;
-  --color-primary: #1668E3;
-  --color-primary-deep: #1254BA;
-  --color-primary-wash: #EAF2FF;
-  --color-line: #DCE5F0;
-  --color-line-strong: #94A3B8;
-  --color-ok: #047857;
-  --color-ok-deep: #065F46;
-  --color-ok-wash: #ECFDF5;
-  --color-bad: #B91C1C;
-  --color-bad-wash: #FEF2F2;
-  --color-warn: #92400E;
-  --color-warn-wash: #FFFBEB;
+  --color-tile: #F7F8F6;
+  --color-ink: #14191D;
+  --color-ink-soft: #2B3338;
+  --color-muted: #525C62;
+  --color-primary: #8E1F24;
+  --color-primary-deep: #6D1519;
+  --color-primary-wash: #F5EBEB;
+  --color-line: #D4D9D4;
+  --color-line-strong: #949E99;
+  --color-ok: #1B5B61;
+  --color-ok-deep: #144549;
+  --color-ok-wash: #E6EFEF;
+  --color-bad: #991B1B;
+  --color-bad-wash: #FBECEC;
+  --color-warn: #8A4A0B;
+  --color-warn-wash: #F9F2E8;
 
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -38,6 +43,7 @@
     color: var(--color-ink);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   body {
@@ -47,13 +53,20 @@
     color: var(--color-ink);
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1,
-  h2,
+  h2 {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
   h3 {
     font-family: var(--font-sans);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
@@ -94,80 +107,173 @@
   }
 }
 
+@keyframes plateReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @layer components {
   .wrap {
-    @apply w-full px-3 sm:px-5 lg:px-6;
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10;
+  }
+
+  .wrap-wide {
+    @apply w-full px-4 sm:px-6 lg:px-8;
   }
 
   .latin {
-    @apply font-mono italic;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-optical-sizing: auto;
+    letter-spacing: 0.005em;
   }
 
+  .editorial-title {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    letter-spacing: -0.024em;
+    line-height: 1.08;
+  }
+
+  .plate-reveal {
+    animation: plateReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .plate-reveal-delay {
+    animation: plateReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+
+  /* Architectural surface — hairline structure without muddy SaaS drop shadows */
   .card {
-    @apply rounded-2xl border border-line bg-surface shadow-[0_4px_16px_-6px_rgba(15,40,80,0.08)];
+    @apply rounded-[2px] border border-line bg-surface;
   }
 
   .card-lg {
-    @apply rounded-3xl border border-line bg-surface shadow-[0_8px_24px_-10px_rgba(15,40,80,0.1)];
+    @apply rounded-[2px] border border-line bg-surface;
   }
 
-  /* Lewati layout/paint seksi di bawah lipatan layar saat belum terlihat */
   .cv-section {
     content-visibility: auto;
     contain-intrinsic-size: auto 360px;
   }
 
   .mini-tile {
-    @apply rounded-xl border border-line/70 bg-tile p-3;
+    @apply border border-line bg-tile p-3.5;
   }
 
+  /* Precision instrument buttons */
   .btn {
-    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-transparent px-4 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-[3px] border border-transparent px-4 text-[13px] font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-45;
   }
 
   .btn-primary {
-    @apply bg-primary text-white shadow-xs hover:bg-primary-deep;
+    @apply bg-ink text-white hover:bg-primary;
+  }
+
+  .btn-carmine {
+    @apply bg-primary text-white hover:bg-primary-deep;
   }
 
   .btn-soft {
-    @apply bg-primary-wash text-primary hover:bg-[#DCEAFE] hover:text-primary-deep;
+    @apply border-primary/25 bg-primary-wash text-primary hover:bg-primary hover:text-white;
   }
 
   .btn-outline {
-    @apply border-line bg-surface text-ink hover:border-primary/40 hover:bg-tile hover:text-primary;
+    @apply border-line-strong/70 bg-surface text-ink hover:border-ink hover:bg-tile;
   }
 
   .btn-sm {
-    @apply min-h-8 rounded-lg px-3 text-xs;
+    @apply min-h-8 rounded-[2px] px-3 text-xs;
   }
 
   .field {
-    @apply min-h-10 w-full rounded-xl border border-line-strong/60 bg-tile px-3.5 text-sm text-ink placeholder:text-muted transition-colors focus:border-primary focus:bg-surface focus:outline-none;
+    @apply h-10 w-full rounded-[3px] border border-line-strong/75 bg-surface px-3.5 text-sm leading-normal text-ink placeholder:text-muted transition-colors focus:border-ink focus:outline-none;
   }
 
+  /* Quiet plate status tags (sentence case, sharp architectural cut) */
   .tag {
-    @apply inline-flex items-center gap-1 rounded-full bg-primary-wash px-2.5 py-0.5 text-[11px] font-semibold text-primary;
+    @apply inline-flex items-center gap-1 rounded-[2px] bg-primary-wash px-2 py-0.5 text-[11px] font-medium text-primary;
   }
 
   .tag-ok {
-    @apply inline-flex items-center gap-1 rounded-full bg-ok-wash px-2.5 py-0.5 text-[11px] font-semibold text-ok;
+    @apply inline-flex items-center gap-1 rounded-[2px] bg-ok-wash px-2 py-0.5 text-[11px] font-medium text-ok;
   }
 
   .tag-neutral {
-    @apply inline-flex items-center gap-1 rounded-full bg-tile px-2.5 py-0.5 text-[11px] font-semibold text-muted;
+    @apply inline-flex items-center gap-1 rounded-[2px] bg-canvas-soft px-2 py-0.5 text-[11px] font-medium text-muted;
   }
 
+  /* Neutral museum cyclorama stage for bone ivory & arterial crimson specimens */
   .stage-medical {
     background: radial-gradient(
-      circle at 50% 42%,
-      #F1F6FC 0%,
-      #E3ECF6 55%,
-      #D3E0EE 100%
+      ellipse 72% 76% at 50% 45%,
+      #F4F5F2 0%,
+      #E4E7E4 58%,
+      #D2D7D4 100%
     );
+  }
+
+  /* Precision optical hairline slider (replaces chunky browser blue range bar) */
+  .instrument-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 18px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .instrument-range::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 2px;
+    background: #C4CBC6;
+    border-radius: 0;
+  }
+
+  .instrument-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -6px;
+    height: 14px;
+    width: 8px;
+    background: #14191D;
+    border: 1px solid #FFFFFF;
+    border-radius: 1px;
+    transition: background-color 150ms ease;
+  }
+
+  .instrument-range:hover::-webkit-slider-thumb {
+    background: #8E1F24;
+  }
+
+  .instrument-range::-moz-range-track {
+    width: 100%;
+    height: 2px;
+    background: #C4CBC6;
+    border-radius: 0;
+  }
+
+  .instrument-range::-moz-range-thumb {
+    height: 14px;
+    width: 8px;
+    background: #14191D;
+    border: 1px solid #FFFFFF;
+    border-radius: 1px;
+    transition: background-color 150ms ease;
+  }
+
+  .instrument-range:hover::-moz-range-thumb {
+    background: #8E1F24;
   }
 }
 
-/* Custom subtle medical scrollbars */
+/* Precision architectural scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -178,10 +284,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C4D2E3;
-  border-radius: 9999px;
+  background: #BCC3BE;
+  border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A8C0;
+  background: #7C8681;
 }

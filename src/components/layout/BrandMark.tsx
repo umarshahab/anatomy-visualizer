@@ -3,22 +3,20 @@ interface BrandMarkProps {
 }
 
 /**
- * Simbol bintang medis dalam badge biru membulat, terinspirasi emblem klinis modern.
+ * Markah registrasi bidang anatomi (sagital & aksial) dengan titik pusat karmin arteri.
  */
-export function BrandMark({ className = 'h-9 w-9' }: BrandMarkProps) {
+export function BrandMark({ className = 'h-8 w-8' }: BrandMarkProps) {
   return (
-    <div
+    <svg
+      viewBox="0 0 32 32"
+      fill="none"
       aria-hidden="true"
-      className={`inline-flex items-center justify-center rounded-xl bg-primary text-white shadow-xs ${className}`}
+      className={`shrink-0 ${className}`}
     >
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
-        <path
-          d="M12 4.5v15M5.5 8.25l13 7.5M18.5 8.25l-13 7.5"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-      </svg>
-    </div>
+      <rect x="1" y="1" width="30" height="30" rx="2" stroke="#14191D" strokeWidth="1.5" />
+      <circle cx="16" cy="16" r="8.5" stroke="#14191D" strokeWidth="1.25" />
+      <path d="M16 4.5v23M4.5 16h23" stroke="#14191D" strokeWidth="1.25" strokeOpacity="0.65" />
+      <circle cx="16" cy="16" r="2.6" fill="#8E1F24" />
+    </svg>
   );
 }

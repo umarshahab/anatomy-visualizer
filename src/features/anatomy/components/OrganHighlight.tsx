@@ -8,9 +8,9 @@ interface OrganHighlightProps {
   sceneRoot: THREE.Object3D | null;
 }
 
-const SELECTED_EMISSIVE = new THREE.Color('#1976D2');
-const SUBMESH_EMISSIVE = new THREE.Color('#0284C7');
-const HOVER_EMISSIVE = new THREE.Color('#64B5F6');
+const SELECTED_EMISSIVE = new THREE.Color('#1B5B61');
+const SUBMESH_EMISSIVE = new THREE.Color('#2A7B82');
+const HOVER_EMISSIVE = new THREE.Color('#5A989E');
 
 export function OrganHighlight({ sceneRoot }: OrganHighlightProps) {
   const selectedOrgan = useAnatomyStore((s) => s.selectedOrgan);
